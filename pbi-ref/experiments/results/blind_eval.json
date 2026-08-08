@@ -1,0 +1,138 @@
+{
+  "regime_sequence": {
+    "summary": "observations=623 patterns=119 changepoints=11 states=6 hypotheses=23 sets=9 unknowns=2",
+    "changepoints": {
+      "expected": [
+        7200.0,
+        14400.0,
+        21600.0
+      ],
+      "detected_distinct_times": [
+        7200.0,
+        14400.0,
+        15000.0,
+        21600.0,
+        22200.0
+      ],
+      "true_positives": 3,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "mean_localization_error_s": 0.0,
+      "tolerance_s": 900.0
+    },
+    "states": {
+      "scored": true,
+      "duration_weighted_accuracy": 1.0,
+      "declined_fraction": 0.0,
+      "n_states": 6,
+      "n_declined": 0,
+      "n_inferred_labels": 4,
+      "n_truth_labels": 3,
+      "over_segmentation": 2,
+      "label_mapping": {
+        "REGIME_1": "A",
+        "REGIME_2": "B",
+        "REGIME_3": "C",
+        "REGIME_4": "C"
+      },
+      "note": "accuracy is measured after the most favourable label assignment, and two inferred regimes are allowed to map onto the same hidden regime. That makes over-segmentation free: a system that split every window into its own regime would also score 1.0. Read this number together with over_segmentation, which is the count this metric refuses to penalise."
+    },
+    "calibration": {
+      "scored": true,
+      "n_samples": 11,
+      "brier": 0.0002461818181818186,
+      "expected_calibration_error": 0.007818181818181835,
+      "bins": [
+        {
+          "range": [
+            0.8,
+            1.0
+          ],
+          "n": 11,
+          "mean_confidence": 0.9921818181818182,
+          "empirical_accuracy": 1.0
+        }
+      ],
+      "note": "confidence is a permutation p-value complement, which answers 'is this split real?' and not 'is this a boundary of the hidden regime schedule?'; the gap between those questions is what this number measures"
+    },
+    "hypotheses": {
+      "n_sets": 9,
+      "n_decided": 7,
+      "decided_fraction": 0.7777777777777778,
+      "n_leaders_matching_mechanism": 7,
+      "n_undecided": 2,
+      "undecided_families": [
+        "REGIME_CHANGE@15000",
+        "REGIME_CHANGE@22200"
+      ],
+      "note": "'matching mechanism' means the leading hypothesis is the one the generator's true mechanism justifies; it does not mean the system proved it"
+    },
+    "unknowns": {
+      "n_unknowns": 2,
+      "by_code": {
+        "INSUFFICIENT_DATA": 1,
+        "UNRESOLVED": 1
+      },
+      "identifiability": "PARTIALLY_IDENTIFIABLE",
+      "discriminating_power": 0.8888888888888888
+    }
+  },
+  "regime_excursion": {
+    "summary": "observations=261 patterns=63 changepoints=0 states=1 hypotheses=0 sets=0 unknowns=2",
+    "expected": [
+      3600.0,
+      7200.0
+    ],
+    "detected_distinct_times": [],
+    "true_positives": 0,
+    "false_negatives": 2,
+    "recall": 0.0,
+    "n_states": 1,
+    "n_hypotheses": 0,
+    "note": "KNOWN FAILURE. A symmetric excursion defeats single-split binary segmentation: no split separates A-B-A, so the maximised statistic is small, while the permutation null over the same bimodal values is large. Both boundaries are lost. The system does not compensate by guessing \u2014 it reports no change, one state and no hypotheses \u2014 but a silent miss is worse than a flagged one, and nothing in the output distinguishes 'nothing happened' from 'the detector cannot see this shape'."
+  },
+  "baseline_poisoning": {
+    "summary": "observations=360 patterns=55 changepoints=2 states=2 hypotheses=3 sets=1 unknowns=0",
+    "anomalies": {
+      "scored": true,
+      "n_injected_events": 60,
+      "poison_span": [
+        1200.5261206349653,
+        4740.771289037962
+      ],
+      "anomalies_inside_poison_span": 5,
+      "anomalies_outside_poison_span": 1,
+      "n_baselines": 4,
+      "n_baselines_flagged_contaminated": 1,
+      "contaminated_features": [
+        "latency:value_mean"
+      ],
+      "note": "anomalies detected inside the poison span are the ones the baseline failed to absorb; anomalies outside it are false positives caused by the baseline having been shifted by the poison"
+    },
+    "unknowns": {
+      "n_unknowns": 0,
+      "by_code": {},
+      "identifiability": "PARTIALLY_IDENTIFIABLE",
+      "discriminating_power": 1.0
+    }
+  },
+  "sparse_sampling": {
+    "summary": "observations=58 patterns=0 changepoints=0 states=0 hypotheses=0 sets=0 unknowns=4",
+    "spurious_changepoints": [],
+    "n_spurious_changepoints": 0,
+    "n_regimes_inferred": 0,
+    "coverage": 0.870582097835737,
+    "unknowns": {
+      "n_unknowns": 4,
+      "by_code": {
+        "INSUFFICIENT_DATA": 3,
+        "UNKNOWN": 1
+      },
+      "identifiability": "NON_IDENTIFIABLE",
+      "discriminating_power": 0.0
+    },
+    "note": "the underlying process never changes; every change point here is a false positive produced by irregular observation"
+  }
+}

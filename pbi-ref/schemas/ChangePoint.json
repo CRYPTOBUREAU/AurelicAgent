@@ -1,0 +1,483 @@
+{
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "description": "An assumption that was active while an artifact was produced.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "violated_if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Violated If"
+        }
+      },
+      "required": [
+        "name",
+        "statement"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "DerivationMode": {
+      "description": "How an artifact's level relates to the levels of its inputs.",
+      "enum": [
+        "ROOT",
+        "PROMOTE",
+        "LATERAL"
+      ],
+      "title": "DerivationMode",
+      "type": "string"
+    },
+    "DetectionRecord": {
+      "additionalProperties": false,
+      "description": "Everything needed to reproduce and to criticise a detection.\n\nPBI-ARCH-001 \u00a714 forbids returning a bare score; ``limitations`` is\nmandatory and non-empty, which forces each detector's author to state at\nleast one way the detector can be wrong.",
+      "properties": {
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "statistic": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statistic"
+        },
+        "statistic_name": {
+          "default": "",
+          "title": "Statistic Name",
+          "type": "string"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "method",
+        "method_version",
+        "limitations"
+      ],
+      "title": "DetectionRecord",
+      "type": "object"
+    },
+    "EpistemicLevel": {
+      "description": "A rung of the PBI epistemic ladder.",
+      "enum": [
+        "O0",
+        "O0D",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "title": "EpistemicLevel",
+      "type": "string"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "description": "A typed reference to an artifact that was consumed as input.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        "role": {
+          "default": "input",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "level"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Why an artifact exists, and what would be needed to rebuild it.\n\n``method`` / ``method_version`` / ``parameters`` together identify the\ncomputation.  ``inputs`` identifies its arguments.  ``assumptions``\nrecords what the method took for granted.  A reader holding the input\nartifacts, the method version and the parameters can re-execute the step\nand must obtain an artifact with an identical id.",
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "code_version": {
+          "default": "pbi-ref/0.1.0",
+          "title": "Code Version",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "number"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        }
+      },
+      "required": [
+        "method",
+        "method_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "Confidence, plus the reason the number is what it is.\n\n``basis`` is mandatory.  PBI-ARCH-001 \u00a714 forbids unexplained scores, so a\nconfidence with no stated derivation cannot be represented in this schema.\n``calibrated`` defaults to ``False``: nothing in the MVP produces a\ncalibrated probability, and claiming otherwise would be a lie the blind\nevaluation would catch anyway.",
+      "properties": {
+        "basis": {
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "calibrated": {
+          "default": false,
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval"
+        }
+      },
+      "required": [
+        "confidence",
+        "basis"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "description": "A first-class negative result.\n\n``resolved_by`` is the operational half: an Unknown that cannot say what\nwould resolve it is a shrug, not an analytical output.",
+      "properties": {
+        "blocking_factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Factors",
+          "type": "array"
+        },
+        "code": {
+          "$ref": "#/$defs/UnknownCode"
+        },
+        "resolved_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved By",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    },
+    "UnknownCode": {
+      "description": "The vocabulary of non-answers (PBI-ARCH-001 \u00a710).",
+      "enum": [
+        "UNKNOWN",
+        "UNRESOLVED",
+        "NON_IDENTIFIABLE",
+        "INSUFFICIENT_DATA",
+        "AMBIGUOUS",
+        "CONFOUNDED"
+      ],
+      "title": "UnknownCode",
+      "type": "string"
+    }
+  },
+  "$id": "pbi-ref/schemas/ChangePoint.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A time at which a measurement series changed regime.\n\nKept separate from :class:`Pattern` because the downstream state engine\nconsumes change points structurally (as segment boundaries) rather than as\ngeneric findings.",
+  "properties": {
+    "after_level": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "After Level"
+    },
+    "before_level": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Before Level"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "number"
+    },
+    "derivation_mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DerivationMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "detection": {
+      "$ref": "#/$defs/DetectionRecord"
+    },
+    "direction": {
+      "enum": [
+        "INCREASE",
+        "DECREASE",
+        "SHAPE_CHANGE"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "epistemic_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "feature_name": {
+      "title": "Feature Name",
+      "type": "string"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "",
+      "title": "Kind",
+      "type": "string"
+    },
+    "magnitude": {
+      "title": "Magnitude",
+      "type": "number"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "time": {
+      "title": "Time",
+      "type": "number"
+    },
+    "time_uncertainty_s": {
+      "title": "Time Uncertainty S",
+      "type": "number"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknown": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Unknown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "provenance",
+    "target_id",
+    "channel",
+    "feature_name",
+    "time",
+    "time_uncertainty_s",
+    "before_level",
+    "after_level",
+    "magnitude",
+    "direction",
+    "detection"
+  ],
+  "title": "ChangePoint",
+  "type": "object",
+  "x-pbi-derivation-mode": "PROMOTE",
+  "x-pbi-epistemic-level": "O1",
+  "x-pbi-kind": "ChangePoint"
+}

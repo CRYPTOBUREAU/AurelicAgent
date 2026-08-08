@@ -1,0 +1,19 @@
+{
+  "scenario": "confounding",
+  "seed": 20240115,
+  "target_id": "target-confounded",
+  "spans": [],
+  "changepoints": [],
+  "injected_anomalies": [],
+  "confounded_pairs": [
+    [
+      "alpha",
+      "beta",
+      "driver"
+    ]
+  ],
+  "coincidental_pairs": [],
+  "notes": [
+    "alpha and beta have no path between them; both are functions of driver plus independent noise"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "coincidence",
+  "seed": 20240115,
+  "target_id": "target-coincidence",
+  "spans": [],
+  "changepoints": [],
+  "injected_anomalies": [],
+  "confounded_pairs": [],
+  "coincidental_pairs": [
+    [
+      "gamma",
+      "delta"
+    ]
+  ],
+  "notes": [
+    "the two processes share no state; their apparent synchronisation is a consequence of similar periods and a finite window"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scenario": "regime_sequence",
+  "seed": 20240115,
+  "target_id": "target-alpha",
+  "spans": [
+    {
+      "label": "A",
+      "start": 0.0,
+      "end": 7200.0,
+      "mechanism": "periodic scheduler, 60 s period, low jitter"
+    },
+    {
+      "label": "B",
+      "start": 7200.0,
+      "end": 14400.0,
+      "mechanism": "periodic scheduler, 25 s period, elevated latency"
+    },
+    {
+      "label": "C",
+      "start": 14400.0,
+      "end": 21600.0,
+      "mechanism": "memoryless arrivals at regime A's mean rate, broad latency"
+    },
+    {
+      "label": "A",
+      "start": 21600.0,
+      "end": 28800.0,
+      "mechanism": "periodic scheduler, 60 s period, low jitter"
+    }
+  ],
+  "changepoints": [
+    7200.0,
+    14400.0,
+    21600.0
+  ],
+  "injected_anomalies": [],
+  "confounded_pairs": [],
+  "coincidental_pairs": [],
+  "notes": [
+    "regime C has regime A's mean event rate; a rate-only classifier cannot separate them",
+    "the final regime is A again; a system that cannot recognise a return to a prior regime will label it as new"
+  ]
+}

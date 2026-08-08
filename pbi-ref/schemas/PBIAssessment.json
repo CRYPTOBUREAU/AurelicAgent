@@ -1,0 +1,976 @@
+{
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "description": "An assumption that was active while an artifact was produced.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "violated_if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Violated If"
+        }
+      },
+      "required": [
+        "name",
+        "statement"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "CompetingSetSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "decided": {
+          "title": "Decided",
+          "type": "boolean"
+        },
+        "family": {
+          "title": "Family",
+          "type": "string"
+        },
+        "hypothesis_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hypothesis Ids",
+          "type": "array"
+        },
+        "leading_hypothesis_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Leading Hypothesis Id"
+        },
+        "margin": {
+          "title": "Margin",
+          "type": "number"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "required_margin": {
+          "title": "Required Margin",
+          "type": "number"
+        },
+        "set_id": {
+          "title": "Set Id",
+          "type": "string"
+        },
+        "unknown": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Unknown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "set_id",
+        "family",
+        "hypothesis_ids",
+        "decided",
+        "leading_hypothesis_id",
+        "margin",
+        "required_margin",
+        "note"
+      ],
+      "title": "CompetingSetSummary",
+      "type": "object"
+    },
+    "ConfidenceSection": {
+      "additionalProperties": false,
+      "description": "Confidence, reported per epistemic level and never aggregated across.\n\nA single number spanning O1 and O4 would imply the levels are commensurable\nand invite exactly the collapse \u00a72 forbids.",
+      "properties": {
+        "basis": {
+          "default": "",
+          "title": "Basis",
+          "type": "string"
+        },
+        "by_level": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "By Level",
+          "type": "object"
+        },
+        "calibrated": {
+          "default": false,
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        }
+      },
+      "title": "ConfidenceSection",
+      "type": "object"
+    },
+    "DerivationMode": {
+      "description": "How an artifact's level relates to the levels of its inputs.",
+      "enum": [
+        "ROOT",
+        "PROMOTE",
+        "LATERAL"
+      ],
+      "title": "DerivationMode",
+      "type": "string"
+    },
+    "DetectedItem": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "confidence_basis": {
+          "title": "Confidence Basis",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "level",
+        "summary",
+        "method",
+        "method_version",
+        "confidence",
+        "confidence_basis"
+      ],
+      "title": "DetectedItem",
+      "type": "object"
+    },
+    "EpistemicLevel": {
+      "description": "A rung of the PBI epistemic ladder.",
+      "enum": [
+        "O0",
+        "O0D",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "title": "EpistemicLevel",
+      "type": "string"
+    },
+    "HypothesisSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "contradiction": {
+          "title": "Contradiction",
+          "type": "number"
+        },
+        "contradictory_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictory Evidence Ids",
+          "type": "array"
+        },
+        "falsification_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Falsification Conditions",
+          "type": "array"
+        },
+        "falsification_results": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Falsification Results",
+          "type": "array"
+        },
+        "hypothesis_id": {
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "independent_basis": {
+          "title": "Independent Basis",
+          "type": "integer"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "support": {
+          "title": "Support",
+          "type": "number"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "label",
+        "statement",
+        "status",
+        "support",
+        "contradiction",
+        "independent_basis"
+      ],
+      "title": "HypothesisSummary",
+      "type": "object"
+    },
+    "Identifiability": {
+      "additionalProperties": false,
+      "description": "Whether the available observations can discriminate the candidates.\n\n``discriminating_power`` is the normalised separation between the best and\nthe second-best candidate.  Near zero means the data does not choose, no\nmatter how good either candidate looks in isolation.",
+      "properties": {
+        "candidates_considered": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidates Considered",
+          "type": "array"
+        },
+        "confounders_present": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Confounders Present",
+          "type": "array"
+        },
+        "discriminating_power": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Discriminating Power",
+          "type": "number"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/IdentifiabilityStatus"
+        }
+      },
+      "required": [
+        "status",
+        "discriminating_power"
+      ],
+      "title": "Identifiability",
+      "type": "object"
+    },
+    "IdentifiabilityStatus": {
+      "enum": [
+        "IDENTIFIABLE",
+        "PARTIALLY_IDENTIFIABLE",
+        "NON_IDENTIFIABLE",
+        "CONFOUNDED"
+      ],
+      "title": "IdentifiabilityStatus",
+      "type": "string"
+    },
+    "InferredItem": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "competing_interpretations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Competing Interpretations",
+          "type": "array"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "confidence_basis": {
+          "title": "Confidence Basis",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "level",
+        "summary",
+        "confidence",
+        "confidence_basis"
+      ],
+      "title": "InferredItem",
+      "type": "object"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "description": "A typed reference to an artifact that was consumed as input.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        "role": {
+          "default": "input",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "level"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "Observability": {
+      "additionalProperties": false,
+      "description": "What the sensors could and could not have seen.\n\nEvery downstream claim is conditional on this object.  A high-confidence\ninference over 4% observational coverage is a statement about the 4%.",
+      "properties": {
+        "blind_spots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blind Spots",
+          "type": "array"
+        },
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "coverage_fraction": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Coverage Fraction",
+          "type": "number"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/ObservationGap"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "nominal_sampling_interval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nominal Sampling Interval S"
+        },
+        "observed_sampling_interval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Sampling Interval S"
+        },
+        "sensors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sensors",
+          "type": "array"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "number"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "number"
+        }
+      },
+      "required": [
+        "window_start",
+        "window_end"
+      ],
+      "title": "Observability",
+      "type": "object"
+    },
+    "ObservationGap": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "title": "End",
+          "type": "number"
+        },
+        "reason": {
+          "default": "no observations recorded",
+          "title": "Reason",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "ObservationGap",
+      "type": "object"
+    },
+    "ObservedSection": {
+      "additionalProperties": false,
+      "description": "What was recorded \u2014 no interpretation permitted in this section.",
+      "properties": {
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "n_invalidated": {
+          "title": "N Invalidated",
+          "type": "integer"
+        },
+        "n_observations": {
+          "title": "N Observations",
+          "type": "integer"
+        },
+        "observability": {
+          "$ref": "#/$defs/Observability"
+        },
+        "sensors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sensors",
+          "type": "array"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "number"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "number"
+        }
+      },
+      "required": [
+        "target_id",
+        "window_start",
+        "window_end",
+        "n_observations",
+        "n_invalidated",
+        "observability"
+      ],
+      "title": "ObservedSection",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Why an artifact exists, and what would be needed to rebuild it.\n\n``method`` / ``method_version`` / ``parameters`` together identify the\ncomputation.  ``inputs`` identifies its arguments.  ``assumptions``\nrecords what the method took for granted.  A reader holding the input\nartifacts, the method version and the parameters can re-execute the step\nand must obtain an artifact with an identical id.",
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "code_version": {
+          "default": "pbi-ref/0.1.0",
+          "title": "Code Version",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "number"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        }
+      },
+      "required": [
+        "method",
+        "method_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceSection": {
+      "additionalProperties": false,
+      "properties": {
+        "code_version": {
+          "title": "Code Version",
+          "type": "string"
+        },
+        "input_digest": {
+          "default": "",
+          "title": "Input Digest",
+          "type": "string"
+        },
+        "method_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Method Versions",
+          "type": "object"
+        },
+        "n_artifacts": {
+          "default": 0,
+          "title": "N Artifacts",
+          "type": "integer"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "parameter_digest": {
+          "default": "",
+          "title": "Parameter Digest",
+          "type": "string"
+        },
+        "reproducible": {
+          "default": true,
+          "title": "Reproducible",
+          "type": "boolean"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "code_version"
+      ],
+      "title": "ProvenanceSection",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "Confidence, plus the reason the number is what it is.\n\n``basis`` is mandatory.  PBI-ARCH-001 \u00a714 forbids unexplained scores, so a\nconfidence with no stated derivation cannot be represented in this schema.\n``calibrated`` defaults to ``False``: nothing in the MVP produces a\ncalibrated probability, and claiming otherwise would be a lie the blind\nevaluation would catch anyway.",
+      "properties": {
+        "basis": {
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "calibrated": {
+          "default": false,
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval"
+        }
+      },
+      "required": [
+        "confidence",
+        "basis"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "description": "A first-class negative result.\n\n``resolved_by`` is the operational half: an Unknown that cannot say what\nwould resolve it is a shrug, not an analytical output.",
+      "properties": {
+        "blocking_factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Factors",
+          "type": "array"
+        },
+        "code": {
+          "$ref": "#/$defs/UnknownCode"
+        },
+        "resolved_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved By",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    },
+    "UnknownCode": {
+      "description": "The vocabulary of non-answers (PBI-ARCH-001 \u00a710).",
+      "enum": [
+        "UNKNOWN",
+        "UNRESOLVED",
+        "NON_IDENTIFIABLE",
+        "INSUFFICIENT_DATA",
+        "AMBIGUOUS",
+        "CONFOUNDED"
+      ],
+      "title": "UnknownCode",
+      "type": "string"
+    }
+  },
+  "$id": "pbi-ref/schemas/PBIAssessment.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The full analytical output for one target over one window.",
+  "properties": {
+    "assessment_version": {
+      "default": "1.0.0",
+      "title": "Assessment Version",
+      "type": "string"
+    },
+    "competing_hypotheses": {
+      "items": {
+        "$ref": "#/$defs/CompetingSetSummary"
+      },
+      "title": "Competing Hypotheses",
+      "type": "array"
+    },
+    "confidence": {
+      "$ref": "#/$defs/ConfidenceSection"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "number"
+    },
+    "derivation_mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DerivationMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "detected": {
+      "items": {
+        "$ref": "#/$defs/DetectedItem"
+      },
+      "title": "Detected",
+      "type": "array"
+    },
+    "epistemic_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "falsification": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Falsification",
+      "type": "array"
+    },
+    "fingerprint_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fingerprint Id"
+    },
+    "hypotheses": {
+      "items": {
+        "$ref": "#/$defs/HypothesisSummary"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "identifiability": {
+      "$ref": "#/$defs/Identifiability"
+    },
+    "inferred": {
+      "items": {
+        "$ref": "#/$defs/InferredItem"
+      },
+      "title": "Inferred",
+      "type": "array"
+    },
+    "is_conclusion": {
+      "const": false,
+      "default": false,
+      "title": "Is Conclusion",
+      "type": "boolean"
+    },
+    "kind": {
+      "default": "",
+      "title": "Kind",
+      "type": "string"
+    },
+    "observed": {
+      "$ref": "#/$defs/ObservedSection"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "provenance_section": {
+      "$ref": "#/$defs/ProvenanceSection"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknown": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Unknown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknowns": {
+      "items": {
+        "$ref": "#/$defs/Unknown"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "provenance",
+    "target_id",
+    "observed",
+    "identifiability",
+    "confidence",
+    "provenance_section"
+  ],
+  "title": "PBIAssessment",
+  "type": "object",
+  "x-pbi-derivation-mode": "LATERAL",
+  "x-pbi-epistemic-level": "LATERAL(max-input)",
+  "x-pbi-kind": "PBIAssessment"
+}

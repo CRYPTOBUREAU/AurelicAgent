@@ -1,0 +1,67 @@
+{
+  "$id": "pbi-ref/schemas/Sensor.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A source of observations, with its known limitations declared up front.",
+  "properties": {
+    "channels": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Channels",
+      "type": "array"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "known_bias": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Known Bias"
+    },
+    "known_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Known Limitations",
+      "type": "array"
+    },
+    "modality": {
+      "title": "Modality",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "nominal_sampling_interval_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nominal Sampling Interval S"
+    }
+  },
+  "required": [
+    "name",
+    "modality"
+  ],
+  "title": "Sensor",
+  "type": "object",
+  "x-pbi-epistemic-level": "DECLARATION",
+  "x-pbi-kind": "Sensor"
+}

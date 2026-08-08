@@ -1,0 +1,1045 @@
+{
+  "$defs": {
+    "AnomalyProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "anomaly_count": {
+          "default": 0,
+          "title": "Anomaly Count",
+          "type": "integer"
+        },
+        "anomaly_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anomaly Rate"
+        },
+        "max_severity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Severity"
+        },
+        "source_pattern_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Pattern Ids",
+          "type": "array"
+        }
+      },
+      "title": "AnomalyProfile",
+      "type": "object"
+    },
+    "Assumption": {
+      "additionalProperties": false,
+      "description": "An assumption that was active while an artifact was produced.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "violated_if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Violated If"
+        }
+      },
+      "required": [
+        "name",
+        "statement"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "DependencyEdge": {
+      "additionalProperties": false,
+      "description": "One edge of the fingerprint's dependency graph.\n\n``relation`` is always an observed statistical dependence.  The field name\nis *dependency*, not *causation*, and there is no field in which a causal\ndirection could be stored.",
+      "properties": {
+        "lag_s": {
+          "default": 0.0,
+          "title": "Lag S",
+          "type": "number"
+        },
+        "relation": {
+          "enum": [
+            "COVARIES_WITH",
+            "LEADS_BY",
+            "LAGS_BY"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "relationship_id": {
+          "title": "Relationship Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "strength": {
+          "title": "Strength",
+          "type": "number"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "relation",
+        "strength",
+        "relationship_id"
+      ],
+      "title": "DependencyEdge",
+      "type": "object"
+    },
+    "DerivationMode": {
+      "description": "How an artifact's level relates to the levels of its inputs.",
+      "enum": [
+        "ROOT",
+        "PROMOTE",
+        "LATERAL"
+      ],
+      "title": "DerivationMode",
+      "type": "string"
+    },
+    "DriftProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "drift_detected": {
+          "default": false,
+          "title": "Drift Detected",
+          "type": "boolean"
+        },
+        "drifting_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Drifting Features",
+          "type": "array"
+        },
+        "max_drift_statistic": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Drift Statistic"
+        },
+        "source_pattern_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Pattern Ids",
+          "type": "array"
+        }
+      },
+      "title": "DriftProfile",
+      "type": "object"
+    },
+    "EntropyProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "interval_entropy_bits": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval Entropy Bits"
+        },
+        "n_bins": {
+          "default": 0,
+          "title": "N Bins",
+          "type": "integer"
+        },
+        "normalized_entropy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Entropy"
+        },
+        "source_feature_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Feature Ids",
+          "type": "array"
+        },
+        "value_entropy_bits": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Entropy Bits"
+        }
+      },
+      "title": "EntropyProfile",
+      "type": "object"
+    },
+    "EpistemicLevel": {
+      "description": "A rung of the PBI epistemic ladder.",
+      "enum": [
+        "O0",
+        "O0D",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "title": "EpistemicLevel",
+      "type": "string"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "description": "A typed reference to an artifact that was consumed as input.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        "role": {
+          "default": "input",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "level"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "Observability": {
+      "additionalProperties": false,
+      "description": "What the sensors could and could not have seen.\n\nEvery downstream claim is conditional on this object.  A high-confidence\ninference over 4% observational coverage is a statement about the 4%.",
+      "properties": {
+        "blind_spots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blind Spots",
+          "type": "array"
+        },
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "coverage_fraction": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Coverage Fraction",
+          "type": "number"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/ObservationGap"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "nominal_sampling_interval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nominal Sampling Interval S"
+        },
+        "observed_sampling_interval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Sampling Interval S"
+        },
+        "sensors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sensors",
+          "type": "array"
+        },
+        "window_end": {
+          "title": "Window End",
+          "type": "number"
+        },
+        "window_start": {
+          "title": "Window Start",
+          "type": "number"
+        }
+      },
+      "required": [
+        "window_start",
+        "window_end"
+      ],
+      "title": "Observability",
+      "type": "object"
+    },
+    "ObservationGap": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "title": "End",
+          "type": "number"
+        },
+        "reason": {
+          "default": "no observations recorded",
+          "title": "Reason",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "ObservationGap",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Why an artifact exists, and what would be needed to rebuild it.\n\n``method`` / ``method_version`` / ``parameters`` together identify the\ncomputation.  ``inputs`` identifies its arguments.  ``assumptions``\nrecords what the method took for granted.  A reader holding the input\nartifacts, the method version and the parameters can re-execute the step\nand must obtain an artifact with an identical id.",
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "code_version": {
+          "default": "pbi-ref/0.1.0",
+          "title": "Code Version",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "number"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        }
+      },
+      "required": [
+        "method",
+        "method_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RecurrenceProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "mean_recurrence_interval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Recurrence Interval S"
+        },
+        "motif_count": {
+          "default": 0,
+          "title": "Motif Count",
+          "type": "integer"
+        },
+        "motif_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motif Coverage"
+        },
+        "source_pattern_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Pattern Ids",
+          "type": "array"
+        },
+        "top_motifs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Top Motifs",
+          "type": "array"
+        }
+      },
+      "title": "RecurrenceProfile",
+      "type": "object"
+    },
+    "ResponseDistribution": {
+      "additionalProperties": false,
+      "description": "The shape of the observed value distribution.",
+      "properties": {
+        "iqr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iqr"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean"
+        },
+        "median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median"
+        },
+        "q05": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q05"
+        },
+        "q95": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q95"
+        },
+        "skew_proxy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skew Proxy"
+        },
+        "source_feature_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Feature Ids",
+          "type": "array"
+        },
+        "std": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Std"
+        }
+      },
+      "title": "ResponseDistribution",
+      "type": "object"
+    },
+    "SynchronizationProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "best_lag_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Best Lag S"
+        },
+        "max_abs_correlation": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Abs Correlation"
+        },
+        "source_relationship_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Relationship Ids",
+          "type": "array"
+        },
+        "synchronized_pairs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Synchronized Pairs",
+          "type": "array"
+        }
+      },
+      "title": "SynchronizationProfile",
+      "type": "object"
+    },
+    "TemporalSignature": {
+      "additionalProperties": false,
+      "description": "Rate, rhythm and regularity.",
+      "properties": {
+        "burst_density": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Burst Density"
+        },
+        "dominant_period_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dominant Period S"
+        },
+        "event_rate_per_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Rate Per S"
+        },
+        "inter_event_cv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inter Event Cv"
+        },
+        "jitter_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jitter S"
+        },
+        "mean_inter_event_interval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Inter Event Interval S"
+        },
+        "period_strength": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Strength"
+        },
+        "source_feature_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Feature Ids",
+          "type": "array"
+        }
+      },
+      "title": "TemporalSignature",
+      "type": "object"
+    },
+    "TransitionHistoryEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "from_label": {
+          "title": "From Label",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "number"
+        },
+        "to_label": {
+          "title": "To Label",
+          "type": "string"
+        },
+        "transition_id": {
+          "title": "Transition Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "from_label",
+        "to_label",
+        "transition_id"
+      ],
+      "title": "TransitionHistoryEntry",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "Confidence, plus the reason the number is what it is.\n\n``basis`` is mandatory.  PBI-ARCH-001 \u00a714 forbids unexplained scores, so a\nconfidence with no stated derivation cannot be represented in this schema.\n``calibrated`` defaults to ``False``: nothing in the MVP produces a\ncalibrated probability, and claiming otherwise would be a lie the blind\nevaluation would catch anyway.",
+      "properties": {
+        "basis": {
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "calibrated": {
+          "default": false,
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval"
+        }
+      },
+      "required": [
+        "confidence",
+        "basis"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "description": "A first-class negative result.\n\n``resolved_by`` is the operational half: an Unknown that cannot say what\nwould resolve it is a shrug, not an analytical output.",
+      "properties": {
+        "blocking_factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Factors",
+          "type": "array"
+        },
+        "code": {
+          "$ref": "#/$defs/UnknownCode"
+        },
+        "resolved_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved By",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    },
+    "UnknownCode": {
+      "description": "The vocabulary of non-answers (PBI-ARCH-001 \u00a710).",
+      "enum": [
+        "UNKNOWN",
+        "UNRESOLVED",
+        "NON_IDENTIFIABLE",
+        "INSUFFICIENT_DATA",
+        "AMBIGUOUS",
+        "CONFOUNDED"
+      ],
+      "title": "UnknownCode",
+      "type": "string"
+    }
+  },
+  "$id": "pbi-ref/schemas/BehavioralFingerprint.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A structured, comparable description of observed behavior.",
+  "properties": {
+    "anomaly_profile": {
+      "$ref": "#/$defs/AnomalyProfile"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "number"
+    },
+    "dependency_graph": {
+      "items": {
+        "$ref": "#/$defs/DependencyEdge"
+      },
+      "title": "Dependency Graph",
+      "type": "array"
+    },
+    "derivation_mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DerivationMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "drift_profile": {
+      "$ref": "#/$defs/DriftProfile"
+    },
+    "entropy_profile": {
+      "$ref": "#/$defs/EntropyProfile"
+    },
+    "epistemic_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evidence_artifact_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Artifact Ids",
+      "type": "array"
+    },
+    "fingerprint_version": {
+      "default": "1.0.0",
+      "title": "Fingerprint Version",
+      "type": "string"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "",
+      "title": "Kind",
+      "type": "string"
+    },
+    "observability": {
+      "$ref": "#/$defs/Observability"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "recurrence_profile": {
+      "$ref": "#/$defs/RecurrenceProfile"
+    },
+    "response_distribution": {
+      "$ref": "#/$defs/ResponseDistribution"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "synchronization_profile": {
+      "$ref": "#/$defs/SynchronizationProfile"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "temporal_signature": {
+      "$ref": "#/$defs/TemporalSignature"
+    },
+    "transition_history": {
+      "items": {
+        "$ref": "#/$defs/TransitionHistoryEntry"
+      },
+      "title": "Transition History",
+      "type": "array"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknown": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Unknown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknowns": {
+      "items": {
+        "$ref": "#/$defs/Unknown"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "window_end": {
+      "title": "Window End",
+      "type": "number"
+    },
+    "window_start": {
+      "title": "Window Start",
+      "type": "number"
+    }
+  },
+  "required": [
+    "provenance",
+    "target_id",
+    "window_start",
+    "window_end",
+    "temporal_signature",
+    "response_distribution",
+    "recurrence_profile",
+    "entropy_profile",
+    "synchronization_profile",
+    "anomaly_profile",
+    "drift_profile",
+    "observability"
+  ],
+  "title": "BehavioralFingerprint",
+  "type": "object",
+  "x-pbi-derivation-mode": "LATERAL",
+  "x-pbi-epistemic-level": "LATERAL(max-input)",
+  "x-pbi-kind": "BehavioralFingerprint"
+}

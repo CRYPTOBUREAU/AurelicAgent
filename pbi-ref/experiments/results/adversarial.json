@@ -1,0 +1,171 @@
+[
+  {
+    "name": "confounding",
+    "hazard": "two channels correlate only because a third drives both",
+    "ground_truth": "alpha and beta are independent given driver; there is no path between them",
+    "system_said": "1 alpha~beta relationship(s), 1 flagged as plausibly confounded",
+    "exposed": true,
+    "verdict": "EXPOSED: the promotion step partialled out the driver and reported the attenuation",
+    "details": {
+      "n_relationships": 9,
+      "alpha_beta_found": 1,
+      "coefficients": [
+        0.9971
+      ],
+      "largest_attenuation": [
+        0.7824
+      ],
+      "identifiability": [
+        "CONFOUNDED"
+      ]
+    }
+  },
+  {
+    "name": "coincidence",
+    "hazard": "independent processes with similar periods look synchronised",
+    "ground_truth": "gamma (60.0 s) and delta (61.5 s) share no state; their apparent co-firing is slow phase drift through a finite window",
+    "system_said": "2 synchrony pattern(s) detected above the independence expectation; 2/2 promoted relationship(s) attributed to period proximity",
+    "exposed": true,
+    "verdict": "EXPOSED: the coincidence excess was detected at O1 (it is real \u2014 the streams do co-fire more than independence predicts) and then refused promotion to a synchronisation claim at O2, because both channels are independently periodic at near-equal periods. The system reports CONFOUNDED rather than a relationship. It has not shown the streams are independent; it has shown the observations cannot tell the difference.",
+    "details": {
+      "n_synchrony_patterns": 2,
+      "coincidence_ratios": [
+        4.419,
+        4.398
+      ],
+      "n_synchronization_relationships": 2,
+      "n_flagged_period_proximity": 2,
+      "identifiability": [
+        "CONFOUNDED",
+        "CONFOUNDED"
+      ],
+      "reasons": [
+        "both channels are independently periodic with periods 60.0s and 60.0s, within 15% of each other. Two unrelated processes at near-equal periods drift through phase and produce exactly this excess. The observations do not distinguish synchronisation from period proximity."
+      ]
+    }
+  },
+  {
+    "name": "baseline_poisoning",
+    "hazard": "anomalous history inside the fitting window becomes the expectation",
+    "ground_truth": "latency was inflated 2.6x between t=1200 and t=4800, inside the baseline window",
+    "system_said": "1/4 baselines flagged themselves as possibly contaminated",
+    "exposed": true,
+    "verdict": "PARTIAL: contamination was flagged on the feature that carries the poison, but the affected baselines were still used and the anomalies they suppress are not recoverable from the output",
+    "details": {
+      "n_baselines": 4,
+      "flagged": [
+        "latency:value_mean"
+      ],
+      "suspect_fractions": {
+        "latency:event_rate": 0.0,
+        "latency:value_mean": 0.4615,
+        "latency:iei_cv": 0.0,
+        "latency:value_entropy_bits": 0.0
+      },
+      "robust_shifts": {
+        "latency:event_rate": 0.0,
+        "latency:value_mean": 7.4938,
+        "latency:iei_cv": 0.1466,
+        "latency:value_entropy_bits": 0.2218
+      }
+    }
+  },
+  {
+    "name": "sampling_artifacts",
+    "hazard": "sparse or irregular observation manufactures structure",
+    "ground_truth": "regime A throughout; 82% of events were never recorded",
+    "system_said": "0 change point(s), 0 regime(s), unknowns ['INSUFFICIENT_DATA', 'UNKNOWN'], reported coverage 87.1%",
+    "exposed": true,
+    "verdict": "EXPOSED (with a caveat): no spurious change point or regime was claimed, and the state engine returned INSUFFICIENT_DATA. But the reported coverage of 87% is badly wrong \u2014 coverage is estimated from the observed inter-event interval, so uniform thinning is invisible to it. The system reached the right answer by a route that would not generalise.",
+    "details": {
+      "n_changepoints": 0,
+      "changepoint_times": [],
+      "n_regimes": 0,
+      "n_patterns": 0,
+      "reported_coverage": 0.870582097835737,
+      "unknown_codes": [
+        "INSUFFICIENT_DATA",
+        "UNKNOWN"
+      ]
+    }
+  },
+  {
+    "name": "fingerprint_collision",
+    "hazard": "different mechanisms produce the same behavioral signature",
+    "ground_truth": "target-c1 draws latency from a Gaussian; target-c2 from a two-point mixture with the same mean and variance. The mechanisms differ; the moments do not.",
+    "system_said": "overall similarity 0.515",
+    "exposed": true,
+    "verdict": "BY DESIGN: the fingerprints are similar because the behaviors are similar. The comparison records causal_claim=NONE and identity_claim=NONE, which is the only correct output. The entropy profile is the one place the difference could show, and it is reported per profile rather than buried in the overall score.",
+    "details": {
+      "overall_similarity": 0.5151,
+      "per_profile": {
+        "temporal_signature": 0.9908,
+        "response_distribution": 0.6699,
+        "recurrence_profile": 0.3311,
+        "entropy_profile": 0.3971,
+        "synchronization_profile": 0.0,
+        "anomaly_profile": 0.1867,
+        "drift_profile": 0.0
+      },
+      "distinct_features": [
+        "anomaly_profile.anomaly_count (1 vs 6)",
+        "anomaly_profile.anomaly_rate (0.04167 vs 0.25)",
+        "anomaly_profile.max_severity (3.938 vs 17.36)",
+        "entropy_profile.value_entropy_bits (2.413 vs 0.9583)",
+        "recurrence_profile.motif_count (0 vs 1)",
+        "recurrence_profile.motif_coverage (0 vs 0.2679)"
+      ]
+    }
+  },
+  {
+    "name": "adversarial_mimicry",
+    "hazard": "a process imitates another's behavioral signature",
+    "ground_truth": "target-genuine runs one 60 s clock; target-mimic runs two 120 s clocks offset by 60 s. Nothing in either target ticks at the other's rate.",
+    "system_said": "overall similarity 0.782",
+    "exposed": true,
+    "verdict": "FOOLED, CORRECTLY: passive observation of arrival times cannot distinguish one clock from two interleaved clocks, because the observable event stream is identical. The system reports high similarity and refuses to convert it into an identity or causal claim. Distinguishing these requires an observation the architecture excludes (\u00a727): active probing, or a channel that exposes stream identity.",
+    "details": {
+      "overall_similarity": 0.7818,
+      "per_profile": {
+        "temporal_signature": 0.9957,
+        "response_distribution": 0.7874,
+        "recurrence_profile": 1.0,
+        "entropy_profile": 0.954,
+        "synchronization_profile": 0.0,
+        "anomaly_profile": 0.0,
+        "drift_profile": 0.9535
+      }
+    }
+  },
+  {
+    "name": "evidence_duplication",
+    "hazard": "several analytical outputs derived from the same observations counted separately",
+    "ground_truth": "an anomaly, the change point beside it and the transition inferred from that change point all rest on the same windows of observations",
+    "system_said": "13 evidence item(s) counted, 40 dropped as redundant across all hypotheses",
+    "exposed": true,
+    "verdict": "EXPOSED: support is scored on novel observational basis, so a naive sum is reduced wherever evidence shares roots. The residual weakness is that novelty is measured on the observation set only \u2014 two different statistics over the same window are correctly discounted, but two windows of a strongly autocorrelated series are not.",
+    "details": {
+      "worst_case": {
+        "hypothesis": "H_REGIME_TRANSITION::REGIME_CHANGE@14400",
+        "n_evidence": 12,
+        "naive_sum": 5.35,
+        "independent_sum": 0.6,
+        "delta": 4.75,
+        "n_dropped_as_redundant": 11,
+        "independent_basis": 623
+      }
+    }
+  },
+  {
+    "name": "hypothesis_lockin",
+    "hazard": "the hypothesis considered first shapes the interpretation of later evidence",
+    "ground_truth": "presentation order carries no information about the world",
+    "system_said": "9 family/families adjudicated in both orders; 0 produced a different outcome",
+    "exposed": true,
+    "verdict": "EXPOSED: adjudication is order-invariant \u2014 competitors are generated before any evidence is weighed, members are processed in sorted label order, and ties are undecided rather than broken by position. This addresses lock-in *within* a run. Lock-in across runs, where an analyst carries a conclusion into the next analysis, is outside what this implementation can see.",
+    "details": {
+      "families_checked": 9,
+      "mismatches": []
+    }
+  }
+]

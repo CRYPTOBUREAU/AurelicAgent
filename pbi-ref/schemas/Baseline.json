@@ -1,0 +1,638 @@
+{
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "description": "An assumption that was active while an artifact was produced.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "violated_if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Violated If"
+        }
+      },
+      "required": [
+        "name",
+        "statement"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "BaselineKind": {
+      "enum": [
+        "HISTORICAL",
+        "ROLLING",
+        "CONTEXTUAL"
+      ],
+      "title": "BaselineKind",
+      "type": "string"
+    },
+    "ContaminationReport": {
+      "additionalProperties": false,
+      "description": "How much of the fitting window looked abnormal to the baseline itself.",
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "robust_vs_classical_shift": {
+          "title": "Robust Vs Classical Shift",
+          "type": "number"
+        },
+        "suspect_fraction": {
+          "title": "Suspect Fraction",
+          "type": "number"
+        },
+        "suspected_contaminated": {
+          "title": "Suspected Contaminated",
+          "type": "boolean"
+        },
+        "trimmed_fraction": {
+          "title": "Trimmed Fraction",
+          "type": "number"
+        }
+      },
+      "required": [
+        "method",
+        "trimmed_fraction",
+        "suspect_fraction",
+        "robust_vs_classical_shift",
+        "suspected_contaminated"
+      ],
+      "title": "ContaminationReport",
+      "type": "object"
+    },
+    "DerivationMode": {
+      "description": "How an artifact's level relates to the levels of its inputs.",
+      "enum": [
+        "ROOT",
+        "PROMOTE",
+        "LATERAL"
+      ],
+      "title": "DerivationMode",
+      "type": "string"
+    },
+    "DistributionSummary": {
+      "additionalProperties": false,
+      "description": "Robust and non-robust summaries kept side by side.\n\nBoth are recorded because their disagreement is itself the contamination\nsignal: a mean far from the median means the fitting window contained the\nkind of behavior the baseline is supposed to treat as exceptional.",
+      "properties": {
+        "mad": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mad"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean"
+        },
+        "median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "q05": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q05"
+        },
+        "q25": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q25"
+        },
+        "q75": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q75"
+        },
+        "q95": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q95"
+        },
+        "std": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Std"
+        }
+      },
+      "required": [
+        "n"
+      ],
+      "title": "DistributionSummary",
+      "type": "object"
+    },
+    "EpistemicLevel": {
+      "description": "A rung of the PBI epistemic ladder.",
+      "enum": [
+        "O0",
+        "O0D",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "title": "EpistemicLevel",
+      "type": "string"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "description": "A typed reference to an artifact that was consumed as input.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        "role": {
+          "default": "input",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "level"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Why an artifact exists, and what would be needed to rebuild it.\n\n``method`` / ``method_version`` / ``parameters`` together identify the\ncomputation.  ``inputs`` identifies its arguments.  ``assumptions``\nrecords what the method took for granted.  A reader holding the input\nartifacts, the method version and the parameters can re-execute the step\nand must obtain an artifact with an identical id.",
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "code_version": {
+          "default": "pbi-ref/0.1.0",
+          "title": "Code Version",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "number"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        }
+      },
+      "required": [
+        "method",
+        "method_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "Confidence, plus the reason the number is what it is.\n\n``basis`` is mandatory.  PBI-ARCH-001 \u00a714 forbids unexplained scores, so a\nconfidence with no stated derivation cannot be represented in this schema.\n``calibrated`` defaults to ``False``: nothing in the MVP produces a\ncalibrated probability, and claiming otherwise would be a lie the blind\nevaluation would catch anyway.",
+      "properties": {
+        "basis": {
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "calibrated": {
+          "default": false,
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval"
+        }
+      },
+      "required": [
+        "confidence",
+        "basis"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "description": "A first-class negative result.\n\n``resolved_by`` is the operational half: an Unknown that cannot say what\nwould resolve it is a shrug, not an analytical output.",
+      "properties": {
+        "blocking_factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Factors",
+          "type": "array"
+        },
+        "code": {
+          "$ref": "#/$defs/UnknownCode"
+        },
+        "resolved_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved By",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    },
+    "UnknownCode": {
+      "description": "The vocabulary of non-answers (PBI-ARCH-001 \u00a710).",
+      "enum": [
+        "UNKNOWN",
+        "UNRESOLVED",
+        "NON_IDENTIFIABLE",
+        "INSUFFICIENT_DATA",
+        "AMBIGUOUS",
+        "CONFOUNDED"
+      ],
+      "title": "UnknownCode",
+      "type": "string"
+    }
+  },
+  "$id": "pbi-ref/schemas/Baseline.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Expected behavior for one feature, with its fitting window declared.\n\nA baseline is a derived measurement (O0D), not a pattern: it says what was\ntypical, not that anything is happening.",
+  "properties": {
+    "baseline_kind": {
+      "$ref": "#/$defs/BaselineKind"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "contamination": {
+      "$ref": "#/$defs/ContaminationReport"
+    },
+    "context_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Context Key"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "number"
+    },
+    "derivation_mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DerivationMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "distribution": {
+      "$ref": "#/$defs/DistributionSummary"
+    },
+    "epistemic_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "expected": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected"
+    },
+    "feature_name": {
+      "title": "Feature Name",
+      "type": "string"
+    },
+    "fit_window_end": {
+      "title": "Fit Window End",
+      "type": "number"
+    },
+    "fit_window_start": {
+      "title": "Fit Window Start",
+      "type": "number"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "",
+      "title": "Kind",
+      "type": "string"
+    },
+    "n_features_used": {
+      "title": "N Features Used",
+      "type": "integer"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "tolerance_high": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Tolerance High"
+    },
+    "tolerance_low": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Tolerance Low"
+    },
+    "tolerance_rule": {
+      "title": "Tolerance Rule",
+      "type": "string"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknown": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Unknown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "version": {
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provenance",
+    "target_id",
+    "feature_name",
+    "channel",
+    "baseline_kind",
+    "fit_window_start",
+    "fit_window_end",
+    "n_features_used",
+    "distribution",
+    "expected",
+    "tolerance_low",
+    "tolerance_high",
+    "tolerance_rule",
+    "contamination"
+  ],
+  "title": "Baseline",
+  "type": "object",
+  "x-pbi-derivation-mode": "LATERAL",
+  "x-pbi-epistemic-level": "O0D",
+  "x-pbi-kind": "Baseline"
+}

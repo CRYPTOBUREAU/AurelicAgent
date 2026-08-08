@@ -1,0 +1,523 @@
+{
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "description": "An assumption that was active while an artifact was produced.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "violated_if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Violated If"
+        }
+      },
+      "required": [
+        "name",
+        "statement"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "DerivationMode": {
+      "description": "How an artifact's level relates to the levels of its inputs.",
+      "enum": [
+        "ROOT",
+        "PROMOTE",
+        "LATERAL"
+      ],
+      "title": "DerivationMode",
+      "type": "string"
+    },
+    "DiscriminatingObservation": {
+      "additionalProperties": false,
+      "description": "An observation that has not been made but would separate hypotheses.\n\nThis is the honest output of an under-determined analysis: not a verdict,\nbut a statement of what would produce one.",
+      "properties": {
+        "obtainable_passively": {
+          "default": true,
+          "title": "Obtainable Passively",
+          "type": "boolean"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "would_contradict": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Would Contradict",
+          "type": "array"
+        },
+        "would_support": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Would Support",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "DiscriminatingObservation",
+      "type": "object"
+    },
+    "EpistemicLevel": {
+      "description": "A rung of the PBI epistemic ladder.",
+      "enum": [
+        "O0",
+        "O0D",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "title": "EpistemicLevel",
+      "type": "string"
+    },
+    "FalsificationCondition": {
+      "additionalProperties": false,
+      "description": "A statement whose truth would count against the hypothesis.\n\n``predicate`` is evaluated by :mod:`pbi.hypothesis.falsification`.  If it\nevaluates true, the hypothesis is weakened or rejected \u2014 never quietly\nreinterpreted.",
+      "properties": {
+        "condition_id": {
+          "title": "Condition Id",
+          "type": "string"
+        },
+        "effect_if_true": {
+          "default": "WEAKEN",
+          "enum": [
+            "REJECT",
+            "WEAKEN"
+          ],
+          "title": "Effect If True",
+          "type": "string"
+        },
+        "negate": {
+          "default": false,
+          "title": "Negate",
+          "type": "boolean"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "predicate": {
+          "$ref": "#/$defs/PredicateKind"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "condition_id",
+        "statement",
+        "predicate"
+      ],
+      "title": "FalsificationCondition",
+      "type": "object"
+    },
+    "HypothesisStatus": {
+      "enum": [
+        "PROPOSED",
+        "ACTIVE",
+        "SUPPORTED",
+        "WEAKENED",
+        "REJECTED",
+        "UNRESOLVED",
+        "REOPENED"
+      ],
+      "title": "HypothesisStatus",
+      "type": "string"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "description": "A typed reference to an artifact that was consumed as input.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        "role": {
+          "default": "input",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "level"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "PredicateKind": {
+      "description": "The predicate vocabulary a falsification condition may use.\n\nDeliberately small.  Every predicate here can be evaluated against the\nartifact store without human interpretation, which is the property that\nmakes falsification real rather than rhetorical.",
+      "enum": [
+        "CHANGEPOINT_ABSENT_IN_WINDOW",
+        "PERIODICITY_PERSISTS_ACROSS",
+        "FEATURE_SHIFT_BELOW",
+        "STATE_LABELS_EQUAL",
+        "ANOMALY_RATE_ABOVE",
+        "OBSERVATION_COUNT_BELOW",
+        "RELATIONSHIP_SURVIVES_CONTROL"
+      ],
+      "title": "PredicateKind",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Why an artifact exists, and what would be needed to rebuild it.\n\n``method`` / ``method_version`` / ``parameters`` together identify the\ncomputation.  ``inputs`` identifies its arguments.  ``assumptions``\nrecords what the method took for granted.  A reader holding the input\nartifacts, the method version and the parameters can re-execute the step\nand must obtain an artifact with an identical id.",
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "code_version": {
+          "default": "pbi-ref/0.1.0",
+          "title": "Code Version",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "number"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        }
+      },
+      "required": [
+        "method",
+        "method_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "Confidence, plus the reason the number is what it is.\n\n``basis`` is mandatory.  PBI-ARCH-001 \u00a714 forbids unexplained scores, so a\nconfidence with no stated derivation cannot be represented in this schema.\n``calibrated`` defaults to ``False``: nothing in the MVP produces a\ncalibrated probability, and claiming otherwise would be a lie the blind\nevaluation would catch anyway.",
+      "properties": {
+        "basis": {
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "calibrated": {
+          "default": false,
+          "title": "Calibrated",
+          "type": "boolean"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval"
+        }
+      },
+      "required": [
+        "confidence",
+        "basis"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "description": "A first-class negative result.\n\n``resolved_by`` is the operational half: an Unknown that cannot say what\nwould resolve it is a shrug, not an analytical output.",
+      "properties": {
+        "blocking_factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Factors",
+          "type": "array"
+        },
+        "code": {
+          "$ref": "#/$defs/UnknownCode"
+        },
+        "resolved_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved By",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    },
+    "UnknownCode": {
+      "description": "The vocabulary of non-answers (PBI-ARCH-001 \u00a710).",
+      "enum": [
+        "UNKNOWN",
+        "UNRESOLVED",
+        "NON_IDENTIFIABLE",
+        "INSUFFICIENT_DATA",
+        "AMBIGUOUS",
+        "CONFOUNDED"
+      ],
+      "title": "UnknownCode",
+      "type": "string"
+    }
+  },
+  "$id": "pbi-ref/schemas/Hypothesis.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A candidate explanation for state-level behavior.\n\nAnchored at O3 by construction: the epistemic rules refuse a hypothesis\nthat is not grounded in at least one state inference.  In practice this\nmeans \"you may not explain behavior you have not first committed to\nhaving read\".",
+  "properties": {
+    "competes_with": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Competes With",
+      "type": "array"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "number"
+    },
+    "derivation_mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DerivationMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "discriminating_observations": {
+      "items": {
+        "$ref": "#/$defs/DiscriminatingObservation"
+      },
+      "title": "Discriminating Observations",
+      "type": "array"
+    },
+    "epistemic_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EpistemicLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "falsification_conditions": {
+      "items": {
+        "$ref": "#/$defs/FalsificationCondition"
+      },
+      "minItems": 1,
+      "title": "Falsification Conditions",
+      "type": "array"
+    },
+    "family": {
+      "title": "Family",
+      "type": "string"
+    },
+    "generator": {
+      "title": "Generator",
+      "type": "string"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "initial_status": {
+      "$ref": "#/$defs/HypothesisStatus",
+      "default": "PROPOSED"
+    },
+    "kind": {
+      "default": "",
+      "title": "Kind",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "prior_note": {
+      "default": "no numeric prior asserted",
+      "title": "Prior Note",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "scope_end": {
+      "title": "Scope End",
+      "type": "number"
+    },
+    "scope_start": {
+      "title": "Scope Start",
+      "type": "number"
+    },
+    "statement": {
+      "title": "Statement",
+      "type": "string"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknown": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Unknown"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "provenance",
+    "target_id",
+    "label",
+    "statement",
+    "generator",
+    "family",
+    "scope_start",
+    "scope_end",
+    "falsification_conditions"
+  ],
+  "title": "Hypothesis",
+  "type": "object",
+  "x-pbi-derivation-mode": "PROMOTE",
+  "x-pbi-epistemic-level": "O4",
+  "x-pbi-kind": "Hypothesis"
+}

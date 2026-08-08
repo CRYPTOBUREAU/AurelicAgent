@@ -1,0 +1,36 @@
+{
+  "$id": "pbi-ref/schemas/Target.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The system whose observable behavior is under analysis.\n\nA Target is a declaration by the analyst, not a finding.  It carries no\nconfidence and no provenance chain because nothing was inferred to create\nit.",
+  "properties": {
+    "attributes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Attributes",
+      "type": "object"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "id": {
+      "default": "",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Target",
+  "type": "object",
+  "x-pbi-epistemic-level": "DECLARATION",
+  "x-pbi-kind": "Target"
+}

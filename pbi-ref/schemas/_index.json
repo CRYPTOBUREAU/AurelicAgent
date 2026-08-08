@@ -1,0 +1,170 @@
+{
+  "Attribution": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "O5 \u2014 binding an explanation to an actor or a cause.",
+    "epistemic_level": "O5",
+    "id_prefix": "attr",
+    "schema": "Attribution.json"
+  },
+  "Baseline": {
+    "derivation_mode": "LATERAL",
+    "docstring": "Expected behavior for one feature, with its fitting window declared.",
+    "epistemic_level": "O0D",
+    "id_prefix": "base",
+    "schema": "Baseline.json"
+  },
+  "BehavioralFingerprint": {
+    "derivation_mode": "LATERAL",
+    "docstring": "A structured, comparable description of observed behavior.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "fp",
+    "schema": "BehavioralFingerprint.json"
+  },
+  "BehavioralRegime": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "A similarity class over time segments, in feature space.",
+    "epistemic_level": "O2",
+    "id_prefix": "reg",
+    "schema": "BehavioralRegime.json"
+  },
+  "BehavioralState": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "The inference that a span of time was in some latent regime.",
+    "epistemic_level": "O3",
+    "id_prefix": "st",
+    "schema": "BehavioralState.json"
+  },
+  "ChangePoint": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "A time at which a measurement series changed regime.",
+    "epistemic_level": "O1",
+    "id_prefix": "cp",
+    "schema": "ChangePoint.json"
+  },
+  "Conclusion": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "O6 \u2014 a position adopted by an analyst.",
+    "epistemic_level": "O6",
+    "id_prefix": "concl",
+    "schema": "Conclusion.json"
+  },
+  "Evidence": {
+    "derivation_mode": "LATERAL",
+    "docstring": "A link between an analytical artifact and a hypothesis.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "ev",
+    "schema": "Evidence.json"
+  },
+  "FalsificationEvaluation": {
+    "derivation_mode": "LATERAL",
+    "docstring": "The result of running one falsification predicate against the store.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "fev",
+    "schema": "FalsificationEvaluation.json"
+  },
+  "Feature": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "A number computed from observations over a window.",
+    "epistemic_level": "O0D",
+    "id_prefix": "feat",
+    "schema": "Feature.json"
+  },
+  "FingerprintComparison": {
+    "derivation_mode": "LATERAL",
+    "docstring": "A per-profile comparison of two fingerprints.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "fpc",
+    "schema": "FingerprintComparison.json"
+  },
+  "Hypothesis": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "A candidate explanation for state-level behavior.",
+    "epistemic_level": "O4",
+    "id_prefix": "hyp",
+    "schema": "Hypothesis.json"
+  },
+  "HypothesisRevision": {
+    "derivation_mode": "LATERAL",
+    "docstring": "An immutable status change.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "hrev",
+    "schema": "HypothesisRevision.json"
+  },
+  "HypothesisSet": {
+    "derivation_mode": "LATERAL",
+    "docstring": "A family of mutually competing hypotheses and their adjudication.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "hset",
+    "schema": "HypothesisSet.json"
+  },
+  "NormalizedObservation": {
+    "derivation_mode": "LATERAL",
+    "docstring": "A unit- and timebase-normalised restatement of a raw Observation.",
+    "epistemic_level": "O0",
+    "id_prefix": "nobs",
+    "schema": "NormalizedObservation.json"
+  },
+  "Observation": {
+    "derivation_mode": "ROOT",
+    "docstring": "An immutable record of what a sensor reported.",
+    "epistemic_level": "O0",
+    "id_prefix": "obs",
+    "schema": "Observation.json"
+  },
+  "ObservationInvalidation": {
+    "derivation_mode": "LATERAL",
+    "docstring": "A claim that an Observation should not be used, recorded additively.",
+    "epistemic_level": "O0",
+    "id_prefix": "inv",
+    "schema": "ObservationInvalidation.json"
+  },
+  "PBIAssessment": {
+    "derivation_mode": "LATERAL",
+    "docstring": "The full analytical output for one target over one window.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "assess",
+    "schema": "PBIAssessment.json"
+  },
+  "Pattern": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "Structure claimed within one or two measurement series.",
+    "epistemic_level": "O1",
+    "id_prefix": "pat",
+    "schema": "Pattern.json"
+  },
+  "Relationship": {
+    "derivation_mode": "PROMOTE",
+    "docstring": "The claim that a measured covariation reflects a relationship.",
+    "epistemic_level": "O2",
+    "id_prefix": "rel",
+    "schema": "Relationship.json"
+  },
+  "Sensor": {
+    "derivation_mode": "NONE",
+    "docstring": "analyst declaration; carries no provenance and no confidence",
+    "epistemic_level": "DECLARATION",
+    "id_prefix": "sen",
+    "schema": "Sensor.json"
+  },
+  "StateTransition": {
+    "derivation_mode": "LATERAL",
+    "docstring": "A move from one inferred state to another, with its evidence.",
+    "epistemic_level": "O3",
+    "id_prefix": "tr",
+    "schema": "StateTransition.json"
+  },
+  "Supersession": {
+    "derivation_mode": "LATERAL",
+    "docstring": "An append-only record that one artifact replaces another.",
+    "epistemic_level": "LATERAL(max-input)",
+    "id_prefix": "sup",
+    "schema": "Supersession.json"
+  },
+  "Target": {
+    "derivation_mode": "NONE",
+    "docstring": "analyst declaration; carries no provenance and no confidence",
+    "epistemic_level": "DECLARATION",
+    "id_prefix": "tar",
+    "schema": "Target.json"
+  }
+}

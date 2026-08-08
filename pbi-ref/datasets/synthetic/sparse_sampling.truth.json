@@ -1,0 +1,20 @@
+{
+  "scenario": "sparse_sampling",
+  "seed": 20240115,
+  "target_id": "target-sparse",
+  "spans": [
+    {
+      "label": "A",
+      "start": 0.0,
+      "end": 21600.0,
+      "mechanism": "periodic scheduler, 60 s period, low jitter"
+    }
+  ],
+  "changepoints": [],
+  "injected_anomalies": [],
+  "confounded_pairs": [],
+  "coincidental_pairs": [],
+  "notes": [
+    "the underlying process is unchanged regime A; only 18% of its events were recorded, so any detected change is an artifact"
+  ]
+}
